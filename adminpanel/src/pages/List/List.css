@@ -1,51 +1,180 @@
 .listContainer {
-  padding: 20px;
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  font-family: "Segoe UI", sans-serif;
 }
 
 .app-container {
-  text-align: center;
-  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.app-container h1 {
+  font-size: 2rem;
+  margin: 0 0 2rem 0;
+  color: #333;
+  text-align: left;
+  font-weight: 600;
 }
 
 .food-table {
-  width: 90%;
-  margin: 20px auto;
-  border-collapse: collapse;
-  background: white;
-  border-radius: 10px;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #fff;
+  border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e5e5;
 }
 
-.food-table th,
-.food-table td {
-  padding: 12px;
-  border: 1px solid #ddd;
-  text-align: center;
+.food-table thead {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
 }
 
 .food-table th {
-  background: #ff6600;
-  color: white;
+  padding: 16px 20px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: none;
+}
+
+.food-table th:first-child {
+  padding-left: 24px;
+}
+
+.food-table th:last-child {
+  text-align: center;
+}
+
+.food-table tbody tr {
+  border-bottom: 1px solid #f0f0f0;
+  transition: all 0.2s ease;
+}
+
+.food-table tbody tr:hover {
+  background: #f9f9f9;
+  transform: scale(1.01);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.food-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.food-table td {
+  padding: 16px 20px;
+  text-align: left;
+  color: #555;
+  font-size: 0.95rem;
+  vertical-align: middle;
+  border: none;
+}
+
+.food-table td:first-child {
+  padding-left: 24px;
+}
+
+.food-table td:last-child {
+  text-align: center;
 }
 
 .food-image {
   width: 80px;
-  height: 50px;
+  height: 80px;
   object-fit: cover;
-  border-radius: 5px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease;
+}
+
+.food-image:hover {
+  transform: scale(1.1);
 }
 
 .remove-btn {
-  padding: 5px 10px;
-  background: red;
+  padding: 8px 20px;
+  background: #ff6b6b;
   color: white;
   border: none;
-  border-radius: 5px;
+  border-radius: 6px;
   cursor: pointer;
-  transition: 0.2s;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(255, 107, 107, 0.3);
 }
 
 .remove-btn:hover {
-  background: darkred;
+  background: #ff5252;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(255, 107, 107, 0.4);
+}
+
+.remove-btn:active {
+  transform: translateY(0);
+}
+
+.listContainer > div:not(.app-container) {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: #999;
+  font-size: 1.2rem;
+}
+
+@media (max-width: 1024px) {
+  .food-table {
+    font-size: 0.9rem;
+  }
+
+  .food-table th,
+  .food-table td {
+    padding: 12px 16px;
+  }
+
+  .food-image {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+@media (max-width: 768px) {
+  .listContainer {
+    padding: 1rem;
+  }
+
+  .app-container {
+    padding: 1rem;
+  }
+
+  .app-container h1 {
+    font-size: 1.5rem;
+  }
+
+  .food-table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .food-table th,
+  .food-table td {
+    padding: 10px 12px;
+    font-size: 0.85rem;
+  }
+
+  .food-image {
+    width: 50px;
+    height: 50px;
+  }
+
+  .remove-btn {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+  }
 }

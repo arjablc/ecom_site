@@ -1,3 +1,14 @@
+```yaml
+docker run -d \
+  --name mongodb \
+  -p 27017:27017 \
+  -v mongo_data:/data/db \
+  mongo:7
+```
+```
+adminuser: admin@foodiehaven.com
+adminpw: admin123456
+```
 # Foodie Haven - Food Delivery E-Commerce Platform
 
 ## Table of Contents

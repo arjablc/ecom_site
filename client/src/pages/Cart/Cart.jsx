@@ -1,201 +1,138 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import "./Cart.css";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import {
-  applyPromoCode,
   calculateTotalPrice,
-  setPromoCode,
-  resetCart,
   removeItemFromCart,
+  incrementQuantity,
+  decrementQuantity,
+  applyPromoCode,
+  setPromoCode,
 } from "../../store/cartSlice";
-import { openLoginModel } from "../../store/milaciousEvents";
 import { ToastContainer, toast } from "react-toastify";
-import { Link } from "react-router-dom";
-import { v4 as uuidv4 } from "uuid";
-import KhaltiPayment from "../../components/KhaltiPayment/KhaltiPayment";
 
 const Cart = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const cartFoodItems = useSelector((state) => state.cart.foodInCart);
   const totalPrice = useSelector((state) => state.cart.totalPrice);
-  const token = useSelector((state) => state.authStore.token);
-  const length = cartFoodItems.length;
-
-  const [form, setForm] = useState({
-    fullName: "",
-    email: "",
-    contact: "",
-    address: "",
-    city: "",
-    zip: "",
-  });
-
-  const [paymentMethod, setPaymentMethod] = useState("cod");
+  const promoCode = useSelector((state) => state.cart.promoCode);
+  const appliedPromoCode = useSelector((state) => state.cart.appliedPromoCode);
 
   useEffect(() => {
     dispatch(calculateTotalPrice());
   }, [cartFoodItems, dispatch]);
 
-  const handleInputChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+  const handleRemoveItem = (id) => {
+    dispatch(removeItemFromCart(id));
+    toast.success("Item removed from cart");
   };
 
-  const handleCheckout = () => {
-    if (!token) {
-      toast.error("Please login to proceed with checkout");
-      dispatch(openLoginModel(true));
-      navigate("/");
-      return;
-    }
-    
+  const handleIncrement = (id) => {
+    dispatch(incrementQuantity(id));
+  };
+
+  const handleDecrement = (id) => {
+    dispatch(decrementQuantity(id));
+  };
+
+  const handleProceedToCheckout = () => {
     if (cartFoodItems.length === 0) {
       toast.error("Your cart is empty!");
       return;
     }
-    // Proceed with checkout logic
+    navigate("/checkout");
   };
 
-  // Redirect to home if not logged in
-  useEffect(() => {
-    if (!token && cartFoodItems.length > 0) {
-      toast.warning("Please login to view your cart");
-      dispatch(openLoginModel(true));
-      navigate("/");
-    }
-  }, [token, cartFoodItems.length, dispatch, navigate]);
+  const handleApplyPromo = () => {
+    dispatch(applyPromoCode(promoCode));
+  };
 
   return (
-    <div className="cart-container">
-      {length === 0 ? (
-        <div className="empty-cart-message">
-          <h3>Your Cart is Empty</h3>
+    <div className="cart-page">
+      <ToastContainer />
+      <div className="cart-header">
+        <h1>Shopping Cart</h1>
+        <p>{cartFoodItems.length} items</p>
+      </div>
+
+      {cartFoodItems.length === 0 ? (
+        <div className="empty-cart">
+          <h2>Your Cart is Empty</h2>
           <p>Looks like you haven't added any items yet.</p>
           <NavLink to="/menu" className="browse-menu-btn">
             Browse Menu
           </NavLink>
         </div>
       ) : (
-        <div className="checkout-container">
-          <ToastContainer />
-
-          {/* Left Section: Details + Payment */}
-          <div className="left-section">
-            {/* Details */}
-            <div className="details-address">
-              <h3>Details</h3>
-              <input
-                name="fullName"
-                placeholder="Full Name"
-                onChange={handleInputChange}
-                value={form.fullName}
-              />
-              <input
-                name="email"
-                placeholder="Email"
-                onChange={handleInputChange}
-                value={form.email}
-              />
-              <input
-                name="contact"
-                placeholder="Contact Number"
-                onChange={handleInputChange}
-                value={form.contact}
-              />
-
-              <h3>Address</h3>
-              <input
-                name="address"
-                placeholder="Street Address"
-                onChange={handleInputChange}
-                value={form.address}
-              />
-              <input
-                name="city"
-                placeholder="City"
-                onChange={handleInputChange}
-                value={form.city}
-              />
-              <input
-                name="zip"
-                placeholder="Zip Code"
-                onChange={handleInputChange}
-                value={form.zip}
-              />
-            </div>
-
-            {/* Payment Section */}
-          </div>
-
-          {/* Right Section: Order Summary */}
-          <div className="order-summary">
-            <h3 style={{ margin: "10px" }}>Order Summary:</h3>
+        <div className="cart-content">
+          <div className="cart-items-section">
             {cartFoodItems.map((item) => (
-              <div key={item.idMeal} className="order-item">
+              <div key={item.idMeal} className="cart-item-card">
                 <img src={item.strMealThumb} alt={item.strMeal} />
-                <div>
-                  <p className="title">{item.strMeal}</p>
-                  <p>Qty: {item.quantity}</p>
-                  <p>Rs. {item.price}</p>
+                <div className="item-details">
+                  <h3>{item.strMeal}</h3>
+                  <p className="item-price">Rs. {item.price}</p>
                 </div>
+                <div className="quantity-controls">
+                  <button onClick={() => handleDecrement(item.idMeal)}>-</button>
+                  <span>{item.quantity}</span>
+                  <button onClick={() => handleIncrement(item.idMeal)}>+</button>
+                </div>
+                <div className="item-total">
+                  <p>Rs. {item.price * item.quantity}</p>
+                </div>
+                <button
+                  className="remove-btn"
+                  onClick={() => handleRemoveItem(item.idMeal)}
+                >
+                  ✕
+                </button>
               </div>
             ))}
+          </div>
 
-            <table className="price-table">
-              <tbody>
-                <tr>
-                  <td>Subtotal</td>
-                  <td>Rs. {totalPrice}</td>
-                </tr>
-                <tr>
-                  <td>Shipping</td>
-                  <td>Rs. 100</td>
-                </tr>
-                <tr>
-                  <td>15% VAT</td>
-                  <td>Rs. {(totalPrice * 0.15).toFixed(2)}</td>
-                </tr>
-                <tr className="total-row">
-                  <td>
-                    <strong>Order Total</strong>
-                  </td>
-                  <td>
-                    <strong>Rs. {(totalPrice * 1.15 + 100).toFixed(2)}</strong>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-            <div className="payment-section">
-              <h1 style={{ textAlign: "center", margin: "10px" }}>
-                Mode of Payment
-              </h1>
-              {token ? (
-                <Link
-                  to={`/paymentgateway?amount=${totalPrice}&productId=${uuidv4()}`}
-                >
-                  <KhaltiPayment amount={totalPrice} />
-                </Link>
-              ) : (
-                <button
-                  onClick={() => {
-                    toast.error("Please login to proceed with payment");
-                    dispatch(openLoginModel(true));
-                  }}
-                  style={{
-                    padding: "12px 24px",
-                    background: "#5c2d91",
-                    color: "white",
-                    border: "none",
-                    borderRadius: "8px",
-                    cursor: "pointer",
-                    width: "100%",
-                  }}
-                >
-                  Login to Pay
-                </button>
-              )}
+          <div className="cart-summary">
+            <h2>Order Summary</h2>
+            
+            <div className="promo-section">
+              <input
+                type="text"
+                placeholder="Enter promo code"
+                value={promoCode || ""}
+                onChange={(e) => dispatch(setPromoCode(e.target.value))}
+              />
+              <button onClick={handleApplyPromo}>Apply</button>
             </div>
+            {appliedPromoCode && (
+              <p className="promo-applied">Promo code "{appliedPromoCode}" applied!</p>
+            )}
+
+            <div className="summary-row">
+              <span>Subtotal</span>
+              <span>Rs. {totalPrice}</span>
+            </div>
+            <div className="summary-row">
+              <span>Shipping</span>
+              <span>Rs. 100</span>
+            </div>
+            <div className="summary-row">
+              <span>VAT (15%)</span>
+              <span>Rs. {(totalPrice * 0.15).toFixed(2)}</span>
+            </div>
+            <div className="summary-divider"></div>
+            <div className="summary-row total">
+              <span>Total</span>
+              <span>Rs. {(totalPrice * 1.15 + 100).toFixed(2)}</span>
+            </div>
+
+            <button className="checkout-btn" onClick={handleProceedToCheckout}>
+              Proceed to Checkout
+            </button>
+            <NavLink to="/menu" className="continue-shopping">
+              Continue Shopping
+            </NavLink>
           </div>
         </div>
       )}

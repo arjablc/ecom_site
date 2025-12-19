@@ -97,114 +97,155 @@
 
 // export default OrderTracker;
 import React, { useEffect, useState } from "react";
-import { io } from "socket.io-client";
 import { useSelector } from "react-redux";
+import { useNavigate, NavLink } from "react-router-dom";
 import "./OrderTracker.css";
-
-const socket = io("http://localhost:5000");
 
 const statusStages = [
   "Order placed",
-  "Pending",
-  "Processing",
-  "Fulfilling",
-  "Shipped",
+  "Confirmed",
+  "Preparing",
+  "Out for delivery",
   "Delivered",
 ];
 
 const OrderTracker = () => {
-  const cartItems = useSelector((state) => state.cart.foodInCart);
-  console.log(cartItems);
-  const [status, setStatus] = useState("Pending");
+  const navigate = useNavigate();
+  const currentOrder = useSelector((state) => state.order.currentOrder);
+  const [status, setStatus] = useState("Order placed");
 
   useEffect(() => {
-    socket.on("statusUpdate", (newStatus) => {
-      setStatus(newStatus);
-    });
+    if (!currentOrder) {
+      navigate("/");
+      return;
+    }
+    setStatus(currentOrder.status);
+  }, [currentOrder, navigate]);
 
-    return () => {
-      socket.off("statusUpdate");
-    };
-  }, []);
+  useEffect(() => {
+    if (!currentOrder) return;
+    
+    const interval = setInterval(() => {
+      setStatus((prevStatus) => {
+        const currentIndex = statusStages.indexOf(prevStatus);
+        if (currentIndex < statusStages.length - 1) {
+          return statusStages[currentIndex + 1];
+        }
+        return prevStatus;
+      });
+    }, 10000);
+
+    return () => clearInterval(interval);
+  }, [currentOrder]);
+
+  if (!currentOrder) {
+    return null;
+  }
 
   const getStatusIndex = () => statusStages.indexOf(status);
 
-  const subtotal = cartItems.reduce(
-    (sum, item) => sum + item.price * item.quantity,
-    0
-  );
-  const shipping = 100;
-  const tax = +(subtotal * 0.13).toFixed(2);
-  const total = subtotal + shipping + tax;
+  const formatDate = (dateString) => {
+    const date = new Date(dateString);
+    return date.toLocaleDateString("en-US", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    });
+  };
 
   return (
-    <div className="order-container">
-      <h2 className="order-id">
-        Order #{String(Math.floor(Math.random() * 100000)).padStart(8, "0")}
-      </h2>
-      <p className="order-date">Order placed 24 Jul, 2024</p>
+    <div className="tracker-page">
+      <div className="tracker-container">
+        <div className="tracker-header">
+          <div>
+            <h1>Order #{String(currentOrder.orderId).padStart(8, "0")}</h1>
+            <p className="order-date">{formatDate(currentOrder.orderDate)}</p>
+          </div>
+          <NavLink to="/menu" className="continue-shopping-btn">
+            Continue Shopping
+          </NavLink>
+        </div>
 
-      <div className="order-item-box">
-        {cartItems.map((item, index) => (
-          <div className="product-info" key={index}>
-            <img
-              src={item.strMealThumb}
-              alt={item.strMeal}
-              className="product-image"
-            />
-            <div>
-              <h4>{item.strMeal}</h4>
-              <span className="tag">Paperback</span>
-              <p>Qty: {item.quantity}</p>
-              <p>Unit Price: Rs. {item.price}</p>
-              <p>Total: Rs. {item.price * item.quantity}</p>
+        <div className="tracker-content">
+          <div className="tracker-main">
+            <div className="status-section">
+              <h2>Order Status</h2>
+              <div className="progress-bar">
+                {statusStages.map((stage, index) => (
+                  <div
+                    key={index}
+                    className={`progress-step ${
+                      index === getStatusIndex()
+                        ? "active"
+                        : index < getStatusIndex()
+                        ? "completed"
+                        : ""
+                    }`}
+                  >
+                    <div className="step-indicator">
+                      {index < getStatusIndex() ? "✓" : index + 1}
+                    </div>
+                    <span className="step-label">{stage}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="items-section">
+              <h2>Order Items</h2>
+              {currentOrder.items.map((item, index) => (
+                <div key={index} className="tracker-item">
+                  <img src={item.strMealThumb} alt={item.strMeal} />
+                  <div className="item-info">
+                    <h3>{item.strMeal}</h3>
+                    <p>Qty: {item.quantity} × Rs. {item.price}</p>
+                  </div>
+                  <div className="item-total">Rs. {item.price * item.quantity}</div>
+                </div>
+              ))}
             </div>
           </div>
-        ))}
-      </div>
 
-      <div className="progress-tracker">
-        {statusStages.map((stage, index) => (
-          <div
-            key={index}
-            className={`step ${
-              index === getStatusIndex()
-                ? "current"
-                : index < getStatusIndex()
-                ? "completed"
-                : ""
-            }`}
-          >
-            <div className="dot" />
-            <span>{stage}</span>
+          <div className="tracker-sidebar">
+            <div className="info-card">
+              <h3>Delivery Address</h3>
+              <p>{currentOrder.customerInfo.fullName}</p>
+              <p>{currentOrder.customerInfo.address}</p>
+              <p>{currentOrder.customerInfo.city}{currentOrder.customerInfo.zip ? `, ${currentOrder.customerInfo.zip}` : ""}</p>
+              <p>{currentOrder.customerInfo.contact}</p>
+            </div>
+
+            <div className="info-card">
+              <h3>Payment</h3>
+              <div className="payment-info">
+                <span>Khalti</span>
+                <span className={`payment-badge ${currentOrder.paymentMethod === "cod" ? "cod" : "paid"}`}>
+                  {currentOrder.paymentMethod === "cod" ? "COD" : "Paid"}
+                </span>
+              </div>
+            </div>
+
+            <div className="info-card summary-card">
+              <h3>Order Summary</h3>
+              <div className="summary-row">
+                <span>Subtotal</span>
+                <span>Rs. {currentOrder.subtotal.toFixed(2)}</span>
+              </div>
+              <div className="summary-row">
+                <span>Shipping</span>
+                <span>Rs. {currentOrder.shipping}</span>
+              </div>
+              <div className="summary-row">
+                <span>Tax (15%)</span>
+                <span>Rs. {currentOrder.tax.toFixed(2)}</span>
+              </div>
+              <div className="summary-divider"></div>
+              <div className="summary-row total">
+                <span>Total</span>
+                <span>Rs. {currentOrder.total.toFixed(2)}</span>
+              </div>
+            </div>
           </div>
-        ))}
-      </div>
-
-      <div className="details-grid">
-        <div className="shipping">
-          <h4>Shipping address</h4>
-          <p>User</p>
-          <p>ABC Stree</p>
-          <p>Kathmandu, Bagmati 44600</p>
-          <p>Nepal</p>
-        </div>
-
-        <div className="payment">
-          <h4>Payment information</h4>
-          <p>
-            Khalti <span className="paid">Paid</span>
-          </p>
-        </div>
-
-        <div className="summary">
-          <h4>Order summary</h4>
-          <p>Subtotal: Rs. {subtotal}</p>
-          <p>Shipping: Rs. {shipping}</p>
-          <p>Tax (13%): Rs. {tax}</p>
-          <p>
-            <strong>Order total: Rs. {total.toFixed(2)}</strong>
-          </p>
         </div>
       </div>
     </div>

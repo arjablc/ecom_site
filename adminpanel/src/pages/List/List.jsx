@@ -19,7 +19,7 @@ const List = () => {
       <ToastContainer />
       {foodList.length > 0 ? (
         <div className="app-container">
-          <h1>Food Menu</h1>
+          <h1>Food Menu Items</h1>
           <table className="food-table">
             <thead>
               <tr>
@@ -41,9 +41,16 @@ const List = () => {
                         className="food-image"
                       />
                     </td>
-                    <td>{item.name}</td>
+                    <td><strong>{item.name}</strong></td>
                     <td>{item.description}</td>
-                    <td>{item.category}</td>
+                    <td><span style={{ 
+                      padding: "4px 12px", 
+                      background: "#f0f0f0", 
+                      borderRadius: "12px",
+                      fontSize: "0.85rem",
+                      fontWeight: "600",
+                      color: "#555"
+                    }}>{item.category}</span></td>
                     <td>
                       <button
                         className="remove-btn"
@@ -61,7 +68,7 @@ const List = () => {
           </table>
         </div>
       ) : (
-        "No Food List has been added yet in the panel"
+        <div>No food items have been added yet</div>
       )}
     </div>
   );

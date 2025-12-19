@@ -11,6 +11,7 @@ import {
 import FoodDetail from "./pages/FoodDetail/FoodDetail.jsx";
 import Contact from "./pages/Contact/Contact.jsx";
 import Cart from "./pages/Cart/Cart.jsx";
+import Checkout from "./pages/Checkout/Checkout.jsx";
 import KhaltiPayment from "./components/KhaltiPayment/KhaltiPayment.jsx";
 import OrderTracker from "./components/OrderTracker/OrderTracker.jsx";
 import About from "./pages/About/About.jsx";
@@ -40,6 +41,7 @@ function App() {
       <Route path="/foodDetail/:id" element={<FoodDetail />} />
       <Route path="/contact-us" element={<Contact />} />
       <Route path="/cart" element={<Cart />} />
+      <Route path="/checkout" element={<Checkout />} />
       <Route path="/about-us" element={<About />} />
       <Route
         path="/paymentgateway"
