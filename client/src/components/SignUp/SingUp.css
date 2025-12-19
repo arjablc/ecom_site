@@ -1,0 +1,108 @@
+@keyframes popupFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* Fullscreen overlay */
+.formContainer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: auto;
+  pointer-events: auto;
+  z-index: 100;
+  animation: popupFadeIn 1s;
+}
+
+/* Modal box */
+form {
+  background: white;
+  padding: 20px;
+  width: 300px;
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  position: relative;
+  width: 400px;
+}
+
+/* Close button */
+.formContainer .buttonClose {
+  position: absolute;
+  right: 15px;
+  top: 15px;
+  border: none;
+  justify-content: flex-end;
+  border: none;
+  z-index: 10;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  color: black;
+}
+.formContainer .termsAndConditions {
+  margin-bottom: 10px;
+}
+.formContainer .termsAndConditions p {
+  display: inline;
+}
+.formContainer .termsAndConditions input {
+  display: inline;
+  align-items: center;
+  justify-content: center;
+  margin: 0px 5px;
+}
+.formContainer .createAccount button {
+  width: 100%;
+}
+.formContainer .createAccount button:hover {
+  background: rgb(142, 140, 140);
+  border-color: white;
+  color: whitesmoke;
+}
+.buttonClose:hover {
+  color: rgb(23, 22, 22);
+}
+
+/* Form controls */
+.formControl {
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+.formControl label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.formControl input {
+  display: block;
+  width: 90%;
+  margin: auto;
+  padding: 7px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+.formContainer .loginDirect {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+}
+.formContainer .loginDirect .login {
+  border: none;
+  border-radius: 20px;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+  background: transparent;
+  transition: 0.5s;
+}

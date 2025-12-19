@@ -1,0 +1,275 @@
+/* Admin Dashboard Styles */
+.admin-dashboard {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  padding: 2rem;
+  background-color: #f5f7fa;
+  min-height: 100vh;
+}
+
+.dashboard-header {
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e1e5eb;
+}
+
+.dashboard-header h1 {
+  color: #2c3e50;
+  margin: 0;
+}
+
+.subtitle {
+  color: #7f8c8d;
+  margin: 0.5rem 0 0;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 250px 1fr 1fr;
+  grid-template-rows: auto auto auto auto;
+  gap: 1.5rem;
+  grid-template-areas:
+    "settings nav stats"
+    "settings weekly popular"
+    "revenue revenue revenue"
+    "trending financial financial";
+}
+
+.analytics-settings {
+  grid-area: settings;
+  background: white;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.settings-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.settings-btn {
+  padding: 0.7rem;
+  background: #f8f9fa;
+  border: 1px solid #e1e5eb;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.settings-btn:hover {
+  background: #e9ecef;
+}
+
+.dashboard-nav {
+  height: 100vh;
+  grid-area: nav;
+  background: white;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.dashboard-nav h3 {
+  margin-top: 0;
+  color: #2c3e50;
+}
+
+.nav-category {
+  font-weight: bold;
+  margin: 1.5rem 0 0.5rem;
+  color: #7f8c8d;
+  font-size: 0.9rem;
+}
+
+.dashboard-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.dashboard-nav li {
+  margin: 0.5rem 0;
+}
+
+.dashboard-nav a {
+  text-decoration: none;
+  color: #3498db;
+  transition: color 0.2s;
+}
+
+.dashboard-nav a:hover {
+  color: #2980b9;
+}
+
+.performance-stats {
+  grid-area: stats;
+  background: white;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.stat-card {
+  padding: 1rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin: 0.5rem 0;
+  color: #2c3e50;
+}
+
+.stat-change {
+  color: #27ae60;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.chart-container {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.chart-container h3 {
+  margin-top: 0;
+}
+
+.chart-wrapper {
+  height: 300px;
+  margin-top: 1rem;
+}
+
+.pie-chart {
+  height: 250px;
+}
+
+.full-width {
+  grid-column: span 2;
+}
+
+.trending-items {
+  grid-area: trending;
+  background: white;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.trending-items ul {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+}
+
+.trending-items li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid #eee;
+}
+
+.item-name {
+  font-weight: 500;
+}
+
+.item-orders {
+  color: #7f8c8d;
+}
+
+.financial-summary {
+  grid-area: financial;
+  background: white;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.financial-card {
+  background: #f8f9fa;
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.amount {
+  font-size: 2rem;
+  font-weight: bold;
+  margin: 0.5rem 0;
+  color: #2c3e50;
+}
+
+.change {
+  color: #27ae60;
+  margin: 0;
+}
+
+.financial-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.financial-stats .stat {
+  background: #f8f9fa;
+  padding: 1rem;
+  border-radius: 8px;
+}
+
+.financial-stats h5 {
+  margin: 0 0 0.5rem;
+  color: #7f8c8d;
+  font-size: 0.9rem;
+}
+
+.financial-stats p {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "settings stats"
+      "nav weekly"
+      "popular revenue"
+      "trending financial";
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "settings"
+      "nav"
+      "stats"
+      "weekly"
+      "popular"
+      "revenue"
+      "trending"
+      "financial";
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}

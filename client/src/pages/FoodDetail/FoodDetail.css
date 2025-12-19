@@ -1,0 +1,127 @@
+.food-detail-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+/* Food Header */
+.food-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  max-width: fit-content;
+  margin: auto;
+}
+
+.food-image {
+  height: 550px;
+  width: 300px;
+  border-radius: 10px;
+}
+
+.foodHeaderTop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.food-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-top: 15px;
+}
+.food-info .miscalleousFoodContent {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: start;
+}
+
+/* Ingredients Section */
+.ingredients-section {
+  margin-top: 20px;
+}
+
+.ingredients-section h2 {
+  margin-bottom: 10px;
+}
+
+.ingredient-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.ingredient-grid li {
+  background: #f8f8f8;
+  padding: 8px;
+  border-radius: 5px;
+  border: 1px solid black;
+  margin: 5px;
+  list-style: none;
+  cursor: pointer;
+}
+
+/* Instructions Section */
+.instructions-section {
+  margin-top: 20px;
+}
+
+.instructions-section h2 {
+}
+
+/* Cart Actions */
+.cart-actions {
+  margin-top: 20px;
+}
+
+.quantity-control button,
+.add-to-cart {
+  padding: 10px 15px;
+  border: none;
+  cursor: pointer;
+  margin: 5px;
+}
+
+.quantity-control button {
+  background: #e0e0e0;
+  font-size: 18px;
+}
+
+.add-to-cart {
+  background: #ff4500;
+  color: white;
+  font-size: 16px;
+}
+
+/* Tags Section */
+.tags-section {
+  margin-top: 20px;
+}
+
+.tag {
+  display: inline-block;
+  background: #ffcc00;
+  padding: 5px 10px;
+  margin: 3px;
+  border-radius: 5px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* YouTube Video Section */
+.youtube-section {
+  margin-top: 20px;
+  text-align: center;
+}
+.youtube-section h2 {
+  margin-bottom: 10px;
+}
+.youtube-video {
+  max-width: 100%;
+  border-radius: 10px;
+}

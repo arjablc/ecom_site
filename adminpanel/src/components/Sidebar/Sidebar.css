@@ -1,0 +1,22 @@
+.sliderContainer {
+  margin-right: 20px;
+  padding: 8px;
+  position: relative;
+  height: 100vh;
+  transition: all 0.5s ease-in-out;
+  min-width: 200px;
+}
+.sliderContainer .openCloseIcons {
+  display: block;
+  position: absolute;
+  right: 5px;
+  cursor: pointer;
+}
+.sliderContainer .sliderContents {
+  margin: 30px 10px 0px 0px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  cursor: pointer;
+}

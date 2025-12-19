@@ -1,0 +1,141 @@
+.menuWrapper {
+  display: flex;
+  gap: 2rem;
+  padding: 2rem;
+}
+
+.menuSidebar {
+  width: 22%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.search-box input {
+  padding: 0.5rem;
+  width: 100%;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.search-box button {
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  width: 100%;
+  background-color: #6c2bd9;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.category-section,
+.area-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.category-section button,
+.area-section button {
+  margin: 5px 0;
+  background: none;
+  border: none;
+  padding: 8px;
+  text-align: left;
+  cursor: pointer;
+  color: #6c2bd9;
+}
+
+.category-section button.active,
+.area-section button.active {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.foodDisplayContainer {
+  max-width: 100%;
+  flex: 1;
+}
+
+.foodDisplayContainer h2 {
+  font-size: 32px;
+  margin-bottom: 1rem;
+}
+
+.foodDisplayList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 30px;
+  max-width: 1280px;
+  margin: auto;
+}
+
+.eachFoodItem {
+  position: relative;
+  border-radius: 10px;
+  box-shadow: 0px 0px 10px #00000015;
+  cursor: pointer;
+  padding-bottom: 20px;
+}
+
+.eachFoodItem img {
+  width: 100%;
+  border-radius: 10px 10px 0 0;
+  object-fit: cover;
+}
+
+.eachFoodItem h3 {
+  margin: 10px;
+  font-size: 18px;
+  text-align: center;
+}
+
+.local-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  z-index: 1;
+}
+
+.eachFoodItem .price {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+  color: #28a745;
+  margin: 5px 0;
+}
+
+.addAndRemoveFood {
+  transition: all ease-in 1s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 100px;
+  background: white;
+  position: absolute;
+  top: 105px;
+  height: 30px;
+}
+.foodTitle {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 20px auto; /* center horizontally */
+  text-align: center;
+}
+.title {
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 200px; /* or any fixed width */
+}

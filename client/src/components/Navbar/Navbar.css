@@ -1,0 +1,279 @@
+.navContainer {
+  width: 90%;
+  padding: 20px 0;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.navContainer .navIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.navContainer .navIcon img {
+  height: 80px;
+  width: 80px;
+}
+
+.navContainer .navIcon ul {
+  text-decoration: none;
+}
+.navContainer .navIcon span {
+  font-size: 20px;
+  font-weight: bold;
+  border-bottom: 3px solid black;
+  border-top: 3px solid black;
+}
+.navContainer .navMenu .navList {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  align-items: center;
+  text-decoration: none;
+}
+.navContainer .navMenu .navList li {
+  color: black;
+  list-style: none;
+  cursor: pointer;
+  font-size: 18px;
+  border-bottom: none;
+}
+.navContainer .navMenu .navList li.active {
+  border-bottom: 2px solid black;
+}
+.navContainer .navSearch {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+.navContainer .navSearch .searchIcon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+.navContainer .navSearch .cart {
+  cursor: pointer;
+  display: flex;
+  position: relative;
+}
+.navContainer .navSearch .cart .itemCount {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  top: -5px;
+  right: -8px;
+  position: absolute;
+  border: 1px solid green;
+  font-weight: bold;
+  border-radius: 50%;
+  width: 15px;
+  padding: 2px;
+  font-size: 12px;
+}
+.navContainer .navSearch .authentication button {
+  border: 1px solid black;
+  border-radius: 20px;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+  background: transparent;
+  transition: 0.5s;
+}
+.navContainer .navSearch .authentication .singupBtn:hover {
+  background: rgb(142, 140, 140);
+  border-color: white;
+  color: whitesmoke;
+}
+.navContainer .navSearch .authentication .navbarProfile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 10px;
+}
+
+.navContainer .navSearch .authentication .navbarProfile .profile {
+  position: relative;
+}
+
+/* Profile Trigger */
+.profile-trigger {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: #f8f9fa;
+  border: 2px solid transparent;
+}
+
+.profile-trigger:hover {
+  background: #e9ecef;
+  border-color: #dee2e6;
+}
+
+/* Profile Image */
+.profile-image {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Profile Placeholder */
+.profile-placeholder {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 600;
+  font-size: 16px;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Profile Info */
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 150px;
+}
+
+.profile-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #212529;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.profile-email {
+  font-size: 12px;
+  color: #6c757d;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Dropdown Arrow */
+.dropdown-arrow {
+  transition: transform 0.3s ease;
+  color: #6c757d;
+}
+
+.dropdown-arrow.open {
+  transform: rotate(180deg);
+}
+
+/* Dropdown Menu */
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 280px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  z-index: 1000;
+  animation: slideDown 0.3s ease;
+  overflow: hidden;
+  border: 1px solid #e9ecef;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Dropdown Header */
+.dropdown-header {
+  padding: 16px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.dropdown-user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dropdown-name {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.dropdown-email {
+  font-size: 13px;
+  opacity: 0.9;
+  margin: 0;
+}
+
+/* Dropdown Divider */
+.dropdown-divider {
+  height: 1px;
+  background: #e9ecef;
+  margin: 0;
+}
+
+/* Dropdown Item */
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #212529;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.dropdown-item:hover {
+  background: #f8f9fa;
+}
+
+.dropdown-item svg {
+  color: #6c757d;
+  flex-shrink: 0;
+}
+
+.dropdown-item span {
+  font-weight: 500;
+}
+
+/* Logout Item */
+.logout-item {
+  color: #dc3545;
+}
+
+.logout-item:hover {
+  background: #fff5f5;
+}
+
+.logout-item svg {
+  color: #dc3545;
+}
+
+.cartItems {
+  color: black;
+  text-decoration: none;
+}

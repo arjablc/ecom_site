@@ -1,0 +1,108 @@
+/* Footer Styles */
+.footer {
+  background-color: white; /* White background */
+  color: black; /* Black text */
+  padding: 40px 0;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  text-align: left;
+}
+
+.footer-brand h2 {
+  font-size: 22px;
+  margin-bottom: 10px;
+  color: black; /* Black brand text */
+}
+
+.footer-brand p {
+  color: #444; /* Dark gray for better readability */
+}
+
+.footer-links h3,
+.footer-subscribe h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+  color: black;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links ul li {
+  margin-bottom: 8px;
+}
+
+.footer-links ul li a {
+  color: black;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-links ul li a:hover {
+  color: gray;
+}
+
+.subscribe-box {
+  display: flex;
+  margin-top: 10px;
+}
+
+.subscribe-box input {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid #aaa;
+  background: white;
+  color: black;
+  border-radius: 4px 0 0 4px;
+}
+
+.subscribe-box button {
+  background: black;
+  color: white;
+  padding: 8px 15px;
+  border: none;
+  cursor: pointer;
+  border-radius: 0 4px 4px 0;
+  transition: background 0.3s ease;
+}
+
+.subscribe-box button:hover {
+  background: gray;
+}
+
+.footer-divider {
+  margin: 20px 0;
+  border-top: 1px solid #ccc;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: black;
+}
+
+.footer-social a {
+  color: black; /* Black social icons */
+  font-size: 20px;
+  margin-left: 15px;
+  transition: color 0.3s ease;
+}
+
+.footer-social a:hover {
+  color: gray;
+}

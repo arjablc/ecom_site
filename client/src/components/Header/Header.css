@@ -1,0 +1,194 @@
+/* Header.css - Complete Responsive Styling */
+
+.header {
+  /* Background image with fallback color */
+  background:  url("/food.png") center center / cover no-repeat;
+  height: 34vw;
+  min-height: 300px;
+  max-height: 600px;
+  width: 90%;
+  margin: 2rem auto;
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+
+.header:hover {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.3) 0%,
+    rgba(0, 0, 0, 0.1) 50%,
+    transparent 100%
+  );
+  z-index: 1;
+}
+
+.header .headerContents {
+  display: flex;
+  flex-direction: column;
+  justify-self: start;
+  gap: 1.5rem;
+  justify-content: flex-end;
+  padding: 0 5rem;
+  width: 60%;
+  position: absolute;
+  bottom: 6rem;
+  /* left: 50%; */
+  /* transform: translateX(-50%); */
+  color: #fff;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+  z-index: 2;
+}
+
+.header .headerContents h1 {
+  font-size: 3rem;
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.header .headerContents p {
+  font-size: 1.25rem;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.header .headerContents button {
+  display: inline-block;
+  width: fit-content;
+  font-size: 1rem;
+  border-radius: 40px;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  font-weight: 600;
+  background-color: #ff6b6b;
+  color: white;
+  transition: all 0.3s ease;
+  margin-top: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.header .headerContents button:hover {
+  background-color: #ff5252;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Tablet View (768px - 1024px) */
+@media (max-width: 1024px) {
+  .header {
+    width: 92%;
+    height: 40vw;
+  }
+
+  .header .headerContents {
+    width: 70%;
+    padding: 0 3rem;
+    bottom: 4rem;
+  }
+
+  .header .headerContents h1 {
+    font-size: 2.5rem;
+  }
+
+  .header .headerContents p {
+    font-size: 1.1rem;
+  }
+}
+
+/* Mobile Landscape (576px - 768px) */
+@media (max-width: 768px) {
+  .header {
+    height: 50vw;
+    min-height: 250px;
+    width: 95%;
+  }
+
+  .header .headerContents {
+    width: 80%;
+    padding: 0 2rem;
+    bottom: 3rem;
+    gap: 1rem;
+  }
+
+  .header .headerContents h1 {
+    font-size: 2rem;
+  }
+
+  .header .headerContents p {
+    font-size: 1rem;
+  }
+
+  .header .headerContents button {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* Mobile Portrait (up to 576px) */
+@media (max-width: 576px) {
+  .header {
+    height: 60vw;
+    min-height: 200px;
+    margin: 1rem auto;
+    border-radius: 12px;
+  }
+
+  .header .headerContents {
+    width: 85%;
+    padding: 0 1.5rem;
+    bottom: 2rem;
+    gap: 0.8rem;
+  }
+
+  .header .headerContents h1 {
+    font-size: 1.5rem;
+  }
+
+  .header .headerContents p {
+    font-size: 0.9rem;
+  }
+
+  .header .headerContents button {
+    padding: 0.5rem 1rem;
+    font-size: 0.8rem;
+    margin-top: 0.5rem;
+  }
+}
+
+/* Very Small Screens (up to 400px) */
+@media (max-width: 400px) {
+  .header {
+    height: 70vw;
+  }
+
+  .header .headerContents {
+    width: 90%;
+    padding: 0 1rem;
+    bottom: 1.5rem;
+  }
+
+  .header .headerContents h1 {
+    font-size: 1.3rem;
+  }
+}
+
+/* @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) { */
+/*   .header { */
+/*     background-image: url("/food@2x.png"); */
+/*   } */
+/* } */

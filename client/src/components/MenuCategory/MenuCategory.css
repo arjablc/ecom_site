@@ -1,0 +1,81 @@
+.container {
+  max-width: 1480px;
+  margin: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  text-align: center;
+}
+
+.container h1 {
+  font-size: 48px;
+  margin-bottom: 15px;
+}
+
+.container .exploreMenuText {
+  margin-bottom: 20px;
+  margin-left: 20px;
+  margin-right: 20px;
+  font-size: 20px;
+}
+.container .exploreMenu img {
+  display: block;
+  border-radius: 50%;
+  width: 80px;
+  height: 80px;
+  /* object-fit: cover; */
+  border: 2px solid gold;
+  padding: 10px;
+  cursor: pointer;
+}
+.container .exploreMenuList {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  margin: 0 40px 0 50px;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.container .exploreMenuList .exploreMenu {
+  border: none;
+}
+
+.container .exploreMenuList::-webkit-scrollbar {
+  display: none;
+}
+.container .exploreMenu img:focus {
+  outline: none;
+  border: 2px solid gold; /* Maintain the existing gold border */
+}
+
+/* Chevron Buttons - Positioned Inside */
+.chevronBtnLeft {
+  cursor: pointer;
+  position: absolute;
+  top: 60%;
+  left: -100%;
+  z-index: 2;
+  background: transparent;
+  border: none;
+}
+.chevronBtnRight {
+  cursor: pointer;
+  position: absolute;
+  top: 60%;
+  right: -100%;
+  z-index: 2;
+  background: transparent;
+  border: none;
+}
+
+.chevronBtnLeft {
+  left: 10px;
+}
+
+.chevronBtnRight {
+  right: 10px;
+}
+
+/* Explore Menu Styling */
